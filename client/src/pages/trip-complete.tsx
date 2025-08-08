@@ -16,6 +16,7 @@ export default function TripComplete() {
 
   const { data: ride, isLoading } = useQuery({
     queryKey: ["/api/rides", rideId],
+    enabled: !!rideId,
   });
 
   const submitRatingMutation = useMutation({
@@ -59,9 +60,9 @@ export default function TripComplete() {
     );
   }
 
-  const tripDistance = ride.distance || "3.2";
-  const tripDuration = ride.duration || 12;
-  const totalFare = ride.fare || "12.80";
+  const tripDistance = (ride as any)?.distance || "3.2";
+  const tripDuration = (ride as any)?.duration || 12;
+  const totalFare = (ride as any)?.fare || "12.80";
 
   return (
     <div className="min-h-screen bg-ios-light flex flex-col">

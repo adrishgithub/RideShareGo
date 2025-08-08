@@ -16,6 +16,7 @@ export default function RideTracking() {
   const { data: ride, isLoading } = useQuery({
     queryKey: ["/api/rides", rideId],
     refetchInterval: 2000, // Update every 2 seconds
+    enabled: !!rideId,
   });
 
   const cancelRideMutation = useMutation({
@@ -36,14 +37,14 @@ export default function RideTracking() {
 
   // Simulate countdown timer
   useEffect(() => {
-    if (ride?.status === 'accepted' && timeToArrival > 0) {
+    if ((ride as any)?.status === 'accepted' && timeToArrival > 0) {
       const timer = setInterval(() => {
         setTimeToArrival(prev => Math.max(0, prev - 1));
       }, 60000); // Decrease every minute
       
       return () => clearInterval(timer);
     }
-  }, [ride?.status, timeToArrival]);
+  }, [(ride as any)?.status, timeToArrival]);
 
   if (isLoading) {
     return (
@@ -70,7 +71,7 @@ export default function RideTracking() {
   }
 
   const getStatusColor = () => {
-    switch (ride.status) {
+    switch ((ride as any)?.status) {
       case 'pending': return 'bg-yellow-500';
       case 'accepted': return 'bg-green-500';
       case 'in_progress': return 'bg-blue-500';
@@ -81,7 +82,7 @@ export default function RideTracking() {
   };
 
   const getStatusText = () => {
-    switch (ride.status) {
+    switch ((ride as any)?.status) {
       case 'pending': return 'Looking for driver...';
       case 'accepted': return `Driver is on the way`;
       case 'in_progress': return 'Ride in progress';
@@ -97,7 +98,7 @@ export default function RideTracking() {
       <div className={`${getStatusColor()} text-white safe-area-top`}>
         <div className="p-4 text-center">
           <p className="font-semibold">{getStatusText()}</p>
-          {ride.status === 'accepted' && (
+          {(ride as any)?.status === 'accepted' && (
             <p className="text-sm opacity-90">
               Arriving in {timeToArrival} minute{timeToArrival !== 1 ? 's' : ''}
             </p>
@@ -114,7 +115,7 @@ export default function RideTracking() {
       />
 
       {/* Driver Info Card */}
-      {ride.status !== 'pending' && (
+      {(ride as any)?.status !== 'pending' && (
         <div className="bg-white p-4 border-b border-ios-light">
           <div className="flex items-center space-x-4">
             <img 
@@ -152,7 +153,7 @@ export default function RideTracking() {
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-green-500 rounded-full"></div>
                 <div>
-                  <p className="font-medium text-ios-dark">{ride.pickupLocation}</p>
+                  <p className="font-medium text-ios-dark">{(ride as any)?.pickupLocation}</p>
                   <p className="text-ios-gray text-sm">Pickup location</p>
                 </div>
               </div>
@@ -160,7 +161,7 @@ export default function RideTracking() {
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 bg-red-500 rounded-full"></div>
                 <div>
-                  <p className="font-medium text-ios-dark">{ride.dropoffLocation}</p>
+                  <p className="font-medium text-ios-dark">{(ride as any)?.dropoffLocation}</p>
                   <p className="text-ios-gray text-sm">Destination</p>
                 </div>
               </div>
@@ -174,13 +175,13 @@ export default function RideTracking() {
               <div>
                 <p className="text-ios-gray text-sm">Estimated fare</p>
                 <p className="text-2xl font-bold text-ios-dark">
-                  ${ride.fare || "12.80"}
+                  ${(ride as any)?.fare || "12.80"}
                 </p>
               </div>
               <div className="text-right">
                 <p className="text-ios-gray text-sm">Estimated time</p>
                 <p className="text-lg font-semibold text-ios-dark">
-                  {ride.duration || 8} mins
+                  {(ride as any)?.duration || 8} mins
                 </p>
               </div>
             </div>
@@ -190,7 +191,7 @@ export default function RideTracking() {
 
       {/* Action Buttons */}
       <div className="p-4 safe-area-bottom">
-        {ride.status === 'completed' ? (
+        {(ride as any)?.status === 'completed' ? (
           <Link href={`/trip-complete/${rideId}`}>
             <Button className="w-full bg-ios-blue text-white py-4 rounded-xl font-semibold text-lg smooth-transition active:scale-95">
               View Trip Summary

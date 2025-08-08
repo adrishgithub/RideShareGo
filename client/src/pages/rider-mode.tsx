@@ -16,6 +16,13 @@ export default function RiderMode() {
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
   const { toast } = useToast();
 
+  // Get the first rider from the sample data
+  const { data: allUsers } = useQuery({
+    queryKey: ["/api/users"],
+  });
+  
+  const riderId = (allUsers as any)?.find((user: any) => user.userType === "rider")?.id;
+
   const vehicleOptions = [
     {
       id: "bike",
@@ -85,8 +92,14 @@ export default function RiderMode() {
       return;
     }
 
-    // Mock rider ID for demo
-    const riderId = "sample-rider-id";
+    if (!riderId) {
+      toast({
+        title: "User not found",
+        description: "Please try again",
+        variant: "destructive",
+      });
+      return;
+    }
     
     bookRideMutation.mutate({
       riderId,

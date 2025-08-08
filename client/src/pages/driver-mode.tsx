@@ -14,12 +14,17 @@ export default function DriverMode() {
   const [isOnline, setIsOnline] = useState(true);
   const [showRideRequest, setShowRideRequest] = useState(false);
 
-  // Mock driver ID for demo
-  const driverId = "sample-driver-id";
+  // Get the first driver from the sample data
+  const { data: allUsers } = useQuery({
+    queryKey: ["/api/users"],
+  });
+  
+  const driverId = (allUsers as any)?.find((user: any) => user.userType === "driver")?.id;
 
   const { data: driverStats, isLoading } = useQuery({
     queryKey: ["/api/drivers", driverId, "stats"],
     refetchInterval: 5000, // Update every 5 seconds
+    enabled: !!driverId,
   });
 
   const { data: pendingRides } = useQuery({
@@ -82,19 +87,19 @@ export default function DriverMode() {
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center">
                 <p className="text-2xl font-bold text-green-600">
-                  ${driverStats?.todayEarnings || "0.00"}
+                  ${(driverStats as any)?.todayEarnings || "0.00"}
                 </p>
                 <p className="text-ios-gray text-sm">Earnings</p>
               </div>
               <div className="text-center">
                 <p className="text-2xl font-bold text-ios-blue">
-                  {driverStats?.todayRides || 0}
+                  {(driverStats as any)?.todayRides || 0}
                 </p>
                 <p className="text-ios-gray text-sm">Rides</p>
               </div>
               <div className="text-center">
                 <p className="text-2xl font-bold text-ios-orange">
-                  {driverStats?.hoursOnline || "0"}h
+                  {(driverStats as any)?.hoursOnline || "0"}h
                 </p>
                 <p className="text-ios-gray text-sm">Online</p>
               </div>
@@ -136,7 +141,7 @@ export default function DriverMode() {
           className="h-64 rounded-xl overflow-hidden" 
           showDriverLocation 
           showRideRequests 
-          rideRequests={pendingRides || []}
+          rideRequests={(pendingRides as any) || []}
         />
       </div>
 
@@ -174,7 +179,7 @@ export default function DriverMode() {
       <RideRequestSheet 
         isOpen={showRideRequest}
         onClose={() => setShowRideRequest(false)}
-        rideRequests={pendingRides || []}
+        rideRequests={(pendingRides as any) || []}
       />
     </div>
   );

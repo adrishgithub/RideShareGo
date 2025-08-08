@@ -6,6 +6,7 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByEmail(email: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  getAllUsers(): Promise<User[]>;
   
   // Vehicle operations
   getVehiclesByDriverId(driverId: string): Promise<Vehicle[]>;
@@ -108,6 +109,10 @@ export class MemStorage implements IStorage {
     return Array.from(this.users.values()).find(user => user.email === email);
   }
 
+  async getAllUsers(): Promise<User[]> {
+    return Array.from(this.users.values());
+  }
+
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
     const user: User = { 
@@ -168,6 +173,10 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       acceptedAt: null,
       completedAt: null,
+      pickupLat: insertRide.pickupLat || null,
+      pickupLng: insertRide.pickupLng || null,
+      dropoffLat: insertRide.dropoffLat || null,
+      dropoffLng: insertRide.dropoffLng || null,
     };
     this.rides.set(id, ride);
     return ride;
@@ -210,7 +219,7 @@ export class MemStorage implements IStorage {
       currentLat: insertStats.currentLat || null,
       currentLng: insertStats.currentLng || null,
     };
-    this.driverStats.set(driverId, stats);
+    this.driverStats.set(insertStats.driverId, stats);
     return stats;
   }
 
