@@ -1,0 +1,26 @@
+{
+  "name": "RideShare - Smart Transportation",
+  "short_name": "RideShare",
+  "description": "Smart transportation for everyone with support for 2-wheelers and 4-wheelers",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F2F7",
+  "theme_color": "#007AFF",
+  "categories": ["transportation", "navigation", "travel"],
+  "lang": "en",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDA3QUZGIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNTg1NkQ2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIGZpbGw9InVybCgjYSkiIHJ4PSI0MCIvPjxwYXRoIGQ9Ik05NiA0OEw3MiA5NmgyNGwyNCA0OEg5NnoiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNNzIgMTA0aDQ4djI0SDcyeiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjgwIiBjeT0iMTM2IiByPSI4IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTEyIiBjeT0iMTM2IiByPSI4IiBmaWxsPSIjZmZmIi8+PC9zdmc+",
+      "type": "image/svg+xml",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDA3QUZGIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNTg1NkQ2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYSkiIHJ4PSIxMDAiLz48cGF0aCBkPSJNMjU2IDEyOEwxOTIgMjU2aDY0bDY0IDEyOEgyNTZ6IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE5MiAyNzJoMTI4djY0SDE5MnoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIyMTYiIGN5PSIzNjgiIHI9IjI0IiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMjk2IiBjeT0iMzY4IiByPSIyNCIgZmlsbD0iI2ZmZiIvPjwvc3ZnPg==",
+      "type": "image/svg+xml",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ]
+}
